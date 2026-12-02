@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMEN Atelier — Независимое ателье архитектурного и интерьерного освещения</title>
+  <meta name="description" content="Проектирование освещения для квартир, загородных домов и коммерческих интерьеров: от световых сценариев и расчёта в DIALux evo до рабочей документации и спецификации.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="LUMEN Atelier — Архитектурный и интерьерный свет">
+  <meta property="og:description" content="Независимое ателье светодизайна: световые сценарии, фотометрические расчёты и рабочая документация для частных и коммерческих пространств.">
+  <meta property="og:image" content="assets/hero-plaster-beam.jpg">
+
+  <!-- Google Fonts: Spectral & Inter (Cyrillic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Progressive enhancement for reveal animations (disabled if reduced motion) -->
+  <script>
+    (function () {
+      if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-reveal');
+      }
+    })();
+  </script>
+
+  <!-- Schema.org ProfessionalService (pilot demo, no fabricated address/reviews) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "LUMEN Atelier",
+      "description": "Независимое ателье архитектурного и интерьерного освещения. Проектирование световых сценариев, фотометрические расчёты и рабочая документация.",
+      "email": "hello@lumen-atelier.example",
+      "serviceType": "Архитектурное и интерьерное светотехническое проектирование"
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-logo" href="#hero" aria-label="LUMEN Atelier — наверх">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">LUMEN <span>Atelier</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="#scenarios">Сценарии</a>
+        <a class="nav-link" href="#roles">Для кого</a>
+        <a class="nav-link" href="#concepts">Концепты</a>
+        <a class="nav-link" href="#deliverables">Состав проекта</a>
+        <a class="nav-link" href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm header-cta" href="#consultation">Обсудить проект</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Открыть меню навигации"
+        >
+          <span class="menu-toggle-label">Меню</span>
+          <span class="menu-toggle-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="mobile-drawer"
+    id="mobile-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Мобильное меню"
+    hidden
+  >
+    <div class="drawer-header">
+      <span class="brand-text">LUMEN <span>Atelier</span></span>
+      <button
+        type="button"
+        class="drawer-close"
+        id="drawer-close"
+        aria-label="Закрыть меню"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <nav class="drawer-nav" aria-label="Навигация по разделам">
+      <a class="drawer-link" href="#scenarios">Сценарии</a>
+      <a class="drawer-link" href="#roles">Для кого</a>
+      <a class="drawer-link" href="#concepts">Концепты ателье</a>
+      <a class="drawer-link" href="#deliverables">Состав проекта</a>
+      <a class="drawer-link" href="#process">Этапы работы</a>
+      <a class="drawer-link" href="#faq">Частые вопросы</a>
+    </nav>
+    <div class="drawer-footer">
+      <a class="btn btn-primary btn-full drawer-cta" href="#consultation">Обсудить проект освещения</a>
+      <p class="drawer-meta">Демонстрационный пилот · hello@lumen-atelier.example</p>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- Секция 1: Hero -->
+    <section class="section section-travertine hero-section" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow hero-anim" style="--stagger: 0;">Независимое ателье света</p>
+          <h1 class="hero-title hero-anim" id="hero-title" style="--stagger: 1;">
+            Архитектурный и&nbsp;интерьерный <em>свет</em>, спроектированный под&nbsp;ваше пространство
+          </h1>
+          <p class="lead hero-lead hero-anim" style="--stagger: 2;">
+            Проектируем освещение квартир, загородных домов и&nbsp;коммерческих интерьеров: от&nbsp;световых сценариев до&nbsp;рабочей документации и&nbsp;спецификации. Независимая экспертиза&nbsp;— без&nbsp;привязки к&nbsp;одному бренду светильников.
+          </p>
+          <div class="hero-cta-group hero-anim" style="--stagger: 3;">
+            <a class="btn btn-primary" href="#consultation" data-track="cta_primary_click">
+              Обсудить проект освещения
+            </a>
+            <a class="btn btn-secondary" href="#concepts">
+              Смотреть концепты ателье
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-media hero-media-anim">
+          <figure class="hero-figure">
+            <img
+              src="assets/hero-plaster-beam.jpg"
+              alt="Скользящий тёплый луч света по фактурной известковой штукатурке, травертину и натуральному дереву в минималистичном интерьере"
+              width="1200"
+              height="900"
+              fetchpriority="high"
+            >
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 2: Интерактивные световые сценарии -->
+    <section class="section section-anthracite scenarios-section" id="scenarios" aria-labelledby="scenarios-title">
+      <div class="container scenarios-grid">
+        <div class="scenarios-visual reveal">
+          <div class="scenario-frame" data-scenario-state="day">
+            <img
+              src="assets/scenarios-base.jpg"
+              alt="Архитектурная гостиная со слоистым освещением: демонстрация смены дневного, вечернего и акцентного световых сценариев"
+              width="1200"
+              height="900"
+              loading="lazy"
+            >
+            <div class="scenario-light-overlay" aria-hidden="true"></div>
+          </div>
+          <div class="scenario-caption-bar">
+            <span class="scenario-caption-label">Параметры активного режима</span>
+            <p class="scenario-caption-value" id="scenario-params">CCT ~4000K · Нейтральный рассеянный свет и баланс с окном</p>
+          </div>
+        </div>
+
+        <div class="scenarios-control reveal" style="--reveal-delay: 80ms;">
+          <p class="eyebrow eyebrow-dark">Световые сценарии</p>
+          <h2 class="section-title" id="scenarios-title">Одно пространство — разные сценарии жизни</h2>
+          <p class="section-intro">
+            Хороший свет не заливает комнату ровным плоским пятном. Мы делим освещение на&nbsp;слои и&nbsp;настраиваем режимы под&nbsp;время суток и&nbsp;задачи человека.
+          </p>
+
+          <div class="scenario-tabs" role="tablist" aria-label="Выбор светового сценария">
+            <button
+              type="button"
+              class="scenario-tab is-active"
+              role="tab"
+              id="tab-scenario-day"
+              aria-selected="true"
+              aria-controls="panel-scenario"
+              data-scenario="day"
+            >
+              Дневной
+            </button>
+            <button
+              type="button"
+              class="scenario-tab"
+              role="tab"
+              id="tab-scenario-evening"
+              aria-selected="false"
+              aria-controls="panel-scenario"
+              tabindex="-1"
+              data-scenario="evening"
+            >
+              Вечерний
+            </button>
+            <button
+              type="button"
+              class="scenario-tab"
+              role="tab"
+              id="tab-scenario-accent"
+              aria-selected="false"
+              aria-controls="panel-scenario"
+              tabindex="-1"
+              data-scenario="accent"
+            >
+              Акцентный
+            </button>
+          </div>
+
+          <div
+            class="scenario-panel"
+            role="tabpanel"
+            id="panel-scenario"
+            aria-labelledby="tab-scenario-day"
+            aria-live="polite"
+          >
+            <h3 class="scenario-panel-title" id="scenario-heading">Дневной режим · Собранность и естественный баланс</h3>
+            <p class="scenario-panel-text" id="scenario-description">
+              Поддерживает естественный свет из&nbsp;окон, выравнивает контрасты в&nbsp;глубине комнаты и&nbsp;обеспечивает комфортную видимость для работы или&nbsp;повседневных дел без&nbsp;напряжения глаз.
+            </p>
+            <dl class="scenario-specs">
+              <div class="scenario-spec-row">
+                <dt>Ведущие слои</dt>
+                <dd id="scenario-layers">Мягкий верхний рассеянный свет + рабочая зона</dd>
+              </div>
+              <div class="scenario-spec-row">
+                <dt>Ощущение</dt>
+                <dd id="scenario-mood">Чистый, ясный, визуально лёгкий объём</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 3: Три роли — три задачи -->
+    <section class="section section-limestone roles-section" id="roles" aria-labelledby="roles-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Для кого мы проектируем</p>
+          <h2 class="section-title" id="roles-title">Проектирование, понятное заказчику и&nbsp;точное для&nbsp;строителей</h2>
+        </div>
+
+        <div class="roles-tabs-wrapper reveal">
+          <div class="roles-tablist" role="tablist" aria-label="Выбор вашей роли в проекте">
+            <button
+              type="button"
+              class="role-tab is-active"
+              role="tab"
+              id="tab-role-owner"
+              aria-selected="true"
+              aria-controls="panel-role"
+              data-role="owner"
+            >
+              <span class="role-tab-index">01</span>
+              <span class="role-tab-name">Владелец недвижимости</span>
+            </button>
+            <button
+              type="button"
+              class="role-tab"
+              role="tab"
+              id="tab-role-designer"
+              aria-selected="false"
+              aria-controls="panel-role"
+              tabindex="-1"
+              data-role="designer"
+            >
+              <span class="role-tab-index">02</span>
+              <span class="role-tab-name">Дизайнер интерьеров</span>
+            </button>
+            <button
+              type="button"
+              class="role-tab"
+              role="tab"
+              id="tab-role-architect"
+              aria-selected="false"
+              aria-controls="panel-role"
+              tabindex="-1"
+              data-role="architect"
+            >
+              <span class="role-tab-index">03</span>
+              <span class="role-tab-name">Архитектор</span>
+            </button>
+            <span class="roles-indicator" id="roles-indicator" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div
+          class="role-panel reveal"
+          role="tabpanel"
+          id="panel-role"
+          aria-labelledby="tab-role-owner"
+          aria-live="polite"
+        >
+          <div class="role-panel-grid">
+            <div class="role-panel-main">
+              <h3 class="role-panel-title" id="role-heading">Комфорт глаз и отсутствие переделок при ремонте</h3>
+              <p class="role-panel-text" id="role-description">
+                Переводим светотехнику на&nbsp;понятный язык: как свет будет ощущаться утром и&nbsp;вечером, где разместить выключатели и&nbsp;как избежать слепящих точек на&nbsp;потолке. Вы&nbsp;не&nbsp;переплачиваете за&nbsp;лишние приборы и&nbsp;получаете чёткие схемы для&nbsp;электриков.
+              </p>
+              <a
+                href="#consultation"
+                class="inline-cta"
+                id="role-cta"
+                data-prefill-role="Владелец недвижимости"
+              >
+                <span id="role-cta-label">Обсудить задачу как владелец</span>
+                <span class="inline-cta-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <div class="role-panel-artifacts">
+              <p class="role-artifacts-label" id="role-artifacts-label">Что вы получаете на этапе проекта</p>
+              <ul class="role-artifacts-list" id="role-artifacts-list">
+                <li>Понятные световые сценарии под привычки вашей семьи без сложного управления.</li>
+                <li>Снижение визуальной усталости: экранированная оптика и мягкий отражённый свет.</li>
+                <li>Логика выключателей и проходных зон, исключающая ошибки монтажа.</li>
+                <li>Независимая спецификация без навязанной розничной наценки.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 4: Витрина «Концепт ателье» -->
+    <section class="section section-travertine concepts-section" id="concepts" aria-labelledby="concepts-title">
+      <div class="container">
+        <div class="section-header concepts-header reveal">
+          <p class="eyebrow">Демонстрационные пространства</p>
+          <h2 class="section-title" id="concepts-title">Логика света в&nbsp;разных масштабах</h2>
+          <p class="concept-disclaimer">
+            <strong>Концепт ателье</strong> — демонстрационные пространства, созданные для&nbsp;показа методологии и&nbsp;световых сценариев LUMEN Atelier. Они&nbsp;не&nbsp;являются коммерческими клиентскими кейсами.
+          </p>
+        </div>
+
+        <div class="concepts-list">
+          <!-- Концепт 1: Городская квартира (4:3 слева) -->
+          <article class="concept-item reveal" aria-labelledby="concept-title-1">
+            <div class="concept-media concept-media-4x3" data-parallax>
+              <img
+                src="assets/concept-1-apartment.jpg"
+                alt="Концепт ателье: современная городская квартира с линейной закарнизной подсветкой, акцентным светом на дереве и мягким торшером"
+                width="1200"
+                height="900"
+                loading="lazy"
+              >
+              <span class="concept-badge-overlay">Концепт ателье</span>
+            </div>
+            <div class="concept-body">
+              <div class="concept-meta-row">
+                <span class="concept-badge">Концепт ателье</span>
+                <span class="concept-scale">01 · Частный интерьер</span>
+              </div>
+              <h3 class="concept-title" id="concept-title-1">Городская квартира</h3>
+              <dl class="concept-details">
+                <div class="concept-detail-row">
+                  <dt>Задача</dt>
+                  <dd>Визуально приподнять потолок, отделить зону кухни-гостиной от&nbsp;места отдыха и&nbsp;убрать блики на&nbsp;глянцевых поверхностях.</dd>
+                </div>
+                <div class="concept-detail-row">
+                  <dt>Слои света</dt>
+                  <dd>Скрытый периметральный свет, глубокие встраиваемые споты с&nbsp;углублённой оптикой, локальный свет над&nbsp;столом и&nbsp;торшер.</dd>
+                </div>
+                <div class="concept-detail-row">
+                  <dt>Сценарии и фокус</dt>
+                  <dd>Утренний рабочий, вечерний камерный 2700K и&nbsp;ночная навигация; высокий индекс цветопередачи CRI&nbsp;&ge;&nbsp;90 для&nbsp;точных оттенков дерева и&nbsp;текстиля.</dd>
+                </div>
+              </dl>
+              <a
+                href="#consultation"
+                class="inline-cta"
+                data-prefill-space="Городская квартира"
+              >
+                <span>Разобрать похожий сценарий на консультации</span>
+                <span class="inline-cta-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Концепт 2: Загородный дом (3:4 справа — зеркальный zig-zag) -->
+          <article class="concept-item concept-item-reverse reveal" aria-labelledby="concept-title-2">
+            <div class="concept-media concept-media-3x4" data-parallax>
+              <img
+                src="assets/concept-2-house.jpg"
+                alt="Концепт ателье: двусветное пространство загородного дома с тёплым вертикальным светом по каменной стене и акцентами на деревянных балках"
+                width="900"
+                height="1200"
+                loading="lazy"
+              >
+              <span class="concept-badge-overlay">Концепт ателье</span>
+            </div>
+            <div class="concept-body">
+              <div class="concept-meta-row">
+                <span class="concept-badge">Концепт ателье</span>
+                <span class="concept-scale">02 · Загородная архитектура</span>
+              </div>
+              <h3 class="concept-title" id="concept-title-2">Загородный дом</h3>
+              <dl class="concept-details">
+                <div class="concept-detail-row">
+                  <dt>Задача</dt>
+                  <dd>Работа с&nbsp;двусветным объёмом и&nbsp;большими витражами: избежать эффекта «тёмного зеркала» в&nbsp;окнах вечером и&nbsp;объединить интерьер с&nbsp;террасой.</dd>
+                </div>
+                <div class="concept-detail-row">
+                  <dt>Слои света</dt>
+                  <dd>Скользящая подсветка фактурной кладки и&nbsp;балок, трековые приборы с&nbsp;узкой оптикой для&nbsp;лестницы и&nbsp;мягкий настенный свет.</dd>
+                </div>
+                <div class="concept-detail-row">
+                  <dt>Сценарии и фокус</dt>
+                  <dd>Связка внутренних и&nbsp;уличных групп включения по&nbsp;протоколу DALI/KNX, плавное диммирование и&nbsp;расчёт достаточной освещённости с&nbsp;высоких отметок.</dd>
+                </div>
+              </dl>
+              <a
+                href="#consultation"
+                class="inline-cta"
+                data-prefill-space="Загородный дом"
+              >
+                <span>Разобрать похожий сценарий на консультации</span>
+                <span class="inline-cta-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Концепт 3: Коммерческое / галерейное пространство (4:3 слева) -->
+          <article class="concept-item reveal" aria-labelledby="concept-title-3">
+            <div class="concept-media concept-media-4x3" data-parallax>
+              <img
+                src="assets/concept-3-gallery.jpg"
+                alt="Концепт ателье: коммерческое и галерейное пространство с направленными трековыми прожекторами и сфокусированным светом на экспонатах"
+                width="1200"
+                height="900"
+                loading="lazy"
+              >
+              <span class="concept-badge-overlay">Концепт ателье</span>
+            </div>
+            <div class="concept-body">
+              <div class="concept-meta-row">
+                <span class="concept-badge">Концепт ателье</span>
+                <span class="concept-scale">03 · Коммерческий объект</span>
+              </div>
+              <h3 class="concept-title" id="concept-title-3">Коммерческое / галерейное пространство</h3>
+              <dl class="concept-details">
+                <div class="concept-detail-row">
+                  <dt>Задача</dt>
+                  <dd>Сфокусировать внимание на&nbsp;экспозиции или&nbsp;ключевых зонах сервиса, сохранив гибкость перестановки при&nbsp;смене экспонатов.</dd>
+                </div>
+                <div class="concept-detail-row">
+                  <dt>Слои света</dt>
+                  <dd>Трёхфазные шинопроводы с&nbsp;проекторами со&nbsp;сменной оптикой (от&nbsp;узкого луча до&nbsp;wall-washer) и&nbsp;деликатная архитектурная подсветка проходов.</dd>
+                </div>
+                <div class="concept-detail-row">
+                  <dt>Сценарии и фокус</dt>
+                  <dd>Индивидуальное управление каждым прибором (Casambi/DALI), расчёт контраста между фоном и&nbsp;объектом акцента в&nbsp;DIALux&nbsp;evo.</dd>
+                </div>
+              </dl>
+              <a
+                href="#consultation"
+                class="inline-cta"
+                data-prefill-space="Коммерческое пространство"
+              >
+                <span>Разобрать похожий сценарий на консультации</span>
+                <span class="inline-cta-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 5: Состав проекта и инженерная база -->
+    <section class="section section-anthracite deliverables-section" id="deliverables" aria-labelledby="deliverables-title">
+      <div class="container deliverables-grid">
+        <div class="deliverables-intro reveal">
+          <p class="eyebrow eyebrow-dark">Инженерная база</p>
+          <h2 class="section-title" id="deliverables-title">Что входит в&nbsp;проект освещения</h2>
+          <p class="section-intro">
+            Прозрачный комплект документации, по&nbsp;которому электрики, потолочники и&nbsp;интеграторы умного дома работают без&nbsp;догадок и&nbsp;переделок на&nbsp;стройке.
+          </p>
+        </div>
+
+        <ol class="deliverables-list reveal" style="--reveal-delay: 80ms;">
+          <li class="deliverable-row">
+            <span class="deliverable-index" aria-hidden="true">01</span>
+            <div class="deliverable-content">
+              <h3 class="deliverable-title">Техническое задание и анализ отделочных материалов</h3>
+              <p class="deliverable-desc">Фиксируем привычки, функциональные зоны и коэффициенты отражения отделки (штукатурка, камень, дерево, тёмные поверхности).</p>
+            </div>
+          </li>
+          <li class="deliverable-row">
+            <span class="deliverable-index" aria-hidden="true">02</span>
+            <div class="deliverable-content">
+              <h3 class="deliverable-title">Концепция освещения и сценарии по зонам</h3>
+              <p class="deliverable-desc">Подбираем слои света, распределение цветовых температур (CCT) и логику переключения между дневным и вечерним режимами.</p>
+            </div>
+          </li>
+          <li class="deliverable-row">
+            <span class="deliverable-index" aria-hidden="true">03</span>
+            <div class="deliverable-content">
+              <h3 class="deliverable-title">3D-светотехнический расчёт в DIALux evo</h3>
+              <p class="deliverable-desc">Моделируем распределение света по реальным фотометрическим IES-файлам приборов, проверяем уровни освещённости и отсутствие слепящего эффекта.</p>
+            </div>
+          </li>
+          <li class="deliverable-row">
+            <span class="deliverable-index" aria-hidden="true">04</span>
+            <div class="deliverable-content">
+              <h3 class="deliverable-title">Планы привязки светильников и групп включения</h3>
+              <p class="deliverable-desc">Точные координаты каждого прибора относительно стен и мебели, разделение по группам диммирования и сценарным клавишам.</p>
+            </div>
+          </li>
+          <li class="deliverable-row">
+            <span class="deliverable-index" aria-hidden="true">05</span>
+            <div class="deliverable-content">
+              <h3 class="deliverable-title">Узлы скрытой подсветки, профили и блоки питания</h3>
+              <p class="deliverable-desc">Детальные разрезы ниш, выбор профиля и рассеивателя без видимых диодных точек, расчёт мощности и мест обслуживания драйверов.</p>
+            </div>
+          </li>
+          <li class="deliverable-row">
+            <span class="deliverable-index" aria-hidden="true">06</span>
+            <div class="deliverable-content">
+              <h3 class="deliverable-title">Ведомость спецификации и протоколы управления</h3>
+              <p class="deliverable-desc">Полный перечень оборудования с артикулами, оптикой, CRI &ge; 90 и совместимостью с системами DALI, KNX, Casambi, 0-10V или Triac.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Секция 6: Этапы работы -->
+    <section class="section section-limestone process-section" id="process" aria-labelledby="process-title">
+      <div class="container process-grid">
+        <div class="process-intro reveal">
+          <p class="eyebrow">Процесс</p>
+          <h2 class="section-title" id="process-title">Последовательность работы над&nbsp;проектом</h2>
+          <p class="section-intro">
+            Каждый этап фиксируется документально и&nbsp;согласуется перед&nbsp;переходом к&nbsp;следующему шагу. Объём и&nbsp;состав разделов определяются после&nbsp;знакомства с&nbsp;планировкой.
+          </p>
+          <a class="inline-cta" href="#consultation">
+            <span>Уточнить состав этапов под ваш объект</span>
+            <span class="inline-cta-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <ol class="process-list reveal" style="--reveal-delay: 80ms;">
+          <li class="process-step">
+            <span class="process-step-num" aria-hidden="true">01</span>
+            <div class="process-step-body">
+              <h3 class="process-step-title">Первичный бриф и изучение планировки</h3>
+              <p class="process-step-desc">Изучаем чертежи, высоту потолков, отделку и задачи владельца или авторский замысел дизайнера.</p>
+            </div>
+          </li>
+          <li class="process-step">
+            <span class="process-step-num" aria-hidden="true">02</span>
+            <div class="process-step-body">
+              <h3 class="process-step-title">Концепция и световые сценарии</h3>
+              <p class="process-step-desc">Формируем архитектуру слоёв света, подбираем характер приборов и согласуем логику сценариев по помещениям.</p>
+            </div>
+          </li>
+          <li class="process-step">
+            <span class="process-step-num" aria-hidden="true">03</span>
+            <div class="process-step-body">
+              <h3 class="process-step-title">Светотехнический расчёт и проверка узлов</h3>
+              <p class="process-step-desc">Проводим расчёты в DIALux evo, проверяем ниши скрытой подсветки, углы падения света и размещение блоков питания.</p>
+            </div>
+          </li>
+          <li class="process-step">
+            <span class="process-step-num" aria-hidden="true">04</span>
+            <div class="process-step-body">
+              <h3 class="process-step-title">Рабочая документация и спецификация</h3>
+              <p class="process-step-desc">Передаём комплект чертежей для электромонтажа и точную спецификацию оборудования без привязки к одному поставщику.</p>
+            </div>
+          </li>
+          <li class="process-step">
+            <span class="process-step-num" aria-hidden="true">05</span>
+            <div class="process-step-body">
+              <h3 class="process-step-title">Консультационное сопровождение</h3>
+              <p class="process-step-desc">Отвечаем на вопросы строителей по узлам, помогаем с наведением акцентного света и настройкой сцен после монтажа.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Секция 7: Частые вопросы (FAQ) -->
+    <section class="section section-travertine faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Частые вопросы</p>
+          <h2 class="section-title" id="faq-title">Ответы на частые вопросы</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <h3 class="faq-question-heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-1"
+                id="faq-btn-1"
+              >
+                <span class="faq-question-text">Продаёте ли вы светильники?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-panel-inner">
+                <p>
+                  Нет, LUMEN Atelier — независимое проектное ателье. Мы не продаём оборудование со склада и не привязаны к квотам одного бренда, поэтому подбираем приборы исключительно по фотометрии (IES), индексу цветопередачи и задачам интерьера.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question-heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-2"
+                id="faq-btn-2"
+              >
+                <span class="faq-question-text">От чего зависит стоимость и объём проекта?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-panel-inner">
+                <p>
+                  Объём и стоимость проектирования зависят от площади, архитектурной сложности (например, двусветные пространства, обилие скрытых ниш), стадии ремонта и необходимого состава разделов. Точную оценку мы формируем после просмотра планировки и краткого брифа.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question-heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-3"
+                id="faq-btn-3"
+              >
+                <span class="faq-question-text">На каком этапе ремонта или стройки лучше обращаться?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-panel-inner">
+                <p>
+                  Оптимальный момент — сразу после утверждения планировочного решения и расстановки мебели, до начала чернового электромонтажа и зашивки потолков. Это позволяет заложить ниши, кабель-каналы и места под блоки питания без штробления готовых стен.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-question-heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                aria-expanded="false"
+                aria-controls="faq-panel-4"
+                id="faq-btn-4"
+              >
+                <span class="faq-question-text">Можно ли работать совместно с нашим дизайнером или архитектором?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="faq-panel-inner">
+                <p>
+                  Да, это наш основной формат работы. Мы бережно поддерживаем авторскую концепцию интерьера, берём на себя светотехнические расчёты, узлы скрытой подсветки, подбор оптики и стыковку со смежными инженерными разделами (DALI, KNX, Casambi).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 8: Финальный блок заявки (Split Свет / Тень) -->
+    <section class="consultation-section" id="consultation" aria-labelledby="consultation-title">
+      <div class="consultation-split">
+        <div class="consultation-info-side">
+          <div class="consultation-info-inner reveal">
+            <p class="eyebrow">Обсуждение проекта</p>
+            <h2 class="section-title" id="consultation-title">Обсудить проект освещения</h2>
+            <p class="consultation-lead">
+              Выберите вашу роль и тип пространства, кратко опишите стадию ремонта или проектирования. После отправки формы вы увидите подтверждение тестового режима интерфейса.
+            </p>
+
+            <div class="consultation-contact-block">
+              <span class="contact-label">Прямая почта (контакт-заглушка)</span>
+              <a class="contact-email" href="mailto:hello@lumen-atelier.example">hello@lumen-atelier.example</a>
+            </div>
+
+            <p class="demo-notice-box">
+              Демонстрационная форма: данные не передаются на&nbsp;внешний сервер и&nbsp;не&nbsp;сохраняются. Отправка показывает тестовое подтверждение работы интерфейса.
+            </p>
+          </div>
+        </div>
+
+        <div class="consultation-form-side">
+          <div class="consultation-form-inner reveal" style="--reveal-delay: 80ms;">
+            <form id="demo-form" class="demo-form" novalidate>
+              <fieldset class="form-fieldset">
+                <legend class="form-label">Ваша роль</legend>
+                <div class="chip-group" role="radiogroup" aria-label="Ваша роль">
+                  <label class="chip-option">
+                    <input type="radio" name="role" value="Владелец недвижимости" checked>
+                    <span>Владелец недвижимости</span>
+                  </label>
+                  <label class="chip-option">
+                    <input type="radio" name="role" value="Дизайнер интерьеров">
+                    <span>Дизайнер интерьеров</span>
+                  </label>
+                  <label class="chip-option">
+                    <input type="radio" name="role" value="Архитектор">
+                    <span>Архитектор</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-fieldset">
+                <legend class="form-label">Тип пространства</legend>
+                <div class="chip-group" role="radiogroup" aria-label="Тип пространства">
+                  <label class="chip-option">
+                    <input type="radio" name="space" value="Городская квартира" checked>
+                    <span>Городская квартира</span>
+                  </label>
+                  <label class="chip-option">
+                    <input type="radio" name="space" value="Загородный дом">
+                    <span>Загородный дом</span>
+                  </label>
+                  <label class="chip-option">
+                    <input type="radio" name="space" value="Коммерческое пространство">
+                    <span>Коммерческое пространство</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-field">
+                <label class="form-label" for="input-name">
+                  Имя <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="input-name"
+                  name="name"
+                  class="form-input"
+                  placeholder="Например, Анна"
+                  autocomplete="name"
+                  required
+                  minlength="2"
+                  aria-describedby="error-name"
+                >
+                <p class="field-error" id="error-name" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="input-contact">
+                  Контакт для связи (email или телефон) <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="input-contact"
+                  name="contact"
+                  class="form-input"
+                  placeholder="name@example.com или +7 900 000-00-00"
+                  autocomplete="email"
+                  required
+                  aria-describedby="error-contact"
+                >
+                <p class="field-error" id="error-contact" aria-live="polite"></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="input-comment">
+                  Комментарий или стадия проекта
+                </label>
+                <textarea
+                  id="input-comment"
+                  name="comment"
+                  class="form-input form-textarea"
+                  rows="3"
+                  placeholder="Площадь, город или этап стройки / дизайн-проекта"
+                ></textarea>
+              </div>
+
+              <div class="form-field form-consent-field">
+                <label class="checkbox-label" for="input-consent">
+                  <input
+                    type="checkbox"
+                    id="input-consent"
+                    name="consent"
+                    class="checkbox-input"
+                    required
+                    aria-describedby="error-consent"
+                  >
+                  <span class="checkbox-box" aria-hidden="true"></span>
+                  <span class="checkbox-text">
+                    Понимаю, что форма работает в демонстрационном режиме без внешней отправки данных
+                  </span>
+                </label>
+                <p class="field-error" id="error-consent" aria-live="polite"></p>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-brass btn-full" id="submit-btn">
+                  <span class="btn-label">Отправить тестовую заявку</span>
+                  <span class="btn-loading-text" hidden>Проверка данных…</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Панель успешной тестовой отправки -->
+            <div
+              class="form-success-panel"
+              id="form-success-panel"
+              role="status"
+              aria-live="polite"
+              tabindex="-1"
+              hidden
+            >
+              <p class="success-eyebrow">Тестовый режим</p>
+              <h3 class="success-title">Тестовая заявка принята интерфейсом</h3>
+              <p class="success-text">
+                Данные не отправляются на внешний сервер и не сохраняются (демонстрационный режим).
+              </p>
+              <dl class="success-summary" id="success-summary"></dl>
+              <button type="button" class="btn btn-secondary-dark" id="reset-form-btn">
+                Отправить ещё один тестовый запрос
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand-logo brand-logo-dark" href="#hero">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-text">LUMEN <span>Atelier</span></span>
+          </a>
+          <p class="footer-tagline">
+            Независимое ателье архитектурного и интерьерного освещения.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a href="#scenarios">Сценарии</a>
+          <a href="#roles">Для кого</a>
+          <a href="#concepts">Концепты ателье</a>
+          <a href="#deliverables">Состав проекта</a>
+          <a href="#process">Этапы</a>
+          <a href="#faq">Вопросы</a>
+        </nav>
+
+        <div class="footer-contact">
+          <span class="footer-contact-label">Контакт-заглушка</span>
+          <a class="footer-email" href="mailto:hello@lumen-atelier.example">hello@lumen-atelier.example</a>
+        </div>
+      </div>
+
+      <div class="footer-disclaimers">
+        <p>LUMEN Atelier — демонстрационный пилотный проект. Контактный адрес hello@lumen-atelier.example является заглушкой.</p>
+        <p>Пространства с маркировкой «Концепт ателье» носят демонстрационный характер и не являются коммерческими клиентскими кейсами.</p>
+        <p>Форма заявки работает в демонстрационном режиме без передачи и хранения данных.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
